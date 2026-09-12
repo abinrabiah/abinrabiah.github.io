@@ -7,54 +7,69 @@ document.addEventListener('DOMContentLoaded', function() {
   adjustBodyPadding();
   window.addEventListener('resize', adjustBodyPadding);
 
-  var NEWS_VISIBLE_COUNT = 6;
-  var newsToggleRow = document.getElementById('news-toggle-row');
-  var newsToggleBtn = document.getElementById('news-toggle-btn');
-  var newsList = document.getElementById('news-list');
-  var newsFadeRow = null;
-  var newsExtraContent = null;
+  // Generic "Show more" collapsible list: used for both News and Selected Awards.
+  function setupShowMore(config) {
+    var toggleRow = document.getElementById(config.toggleRowId);
+    var toggleBtn = document.getElementById(config.toggleBtnId);
+    var list = document.getElementById(config.listId);
 
-  if (newsToggleRow && newsToggleBtn && newsList) {
-    var newsItems = Array.prototype.slice.call(newsList.querySelectorAll('tr.news-item'));
+    if (!toggleRow || !toggleBtn || !list) return;
 
-    if (newsItems.length <= NEWS_VISIBLE_COUNT) {
-      newsToggleRow.style.display = 'none';
-    } else {
-      var extraItems = newsItems.slice(NEWS_VISIBLE_COUNT);
+    var items = Array.prototype.slice.call(list.querySelectorAll('tr.' + config.itemClass));
 
-      newsFadeRow = newsItems[NEWS_VISIBLE_COUNT - 1];
-      newsFadeRow.classList.add('news-fade');
-
-      var contentRow = document.createElement('tr');
-      var contentCell = document.createElement('td');
-      contentCell.colSpan = 2;
-      contentCell.style.padding = '0';
-      newsExtraContent = document.createElement('div');
-      newsExtraContent.id = 'news-extra-content';
-      newsExtraContent.className = 'content';
-      var innerTable = document.createElement('table');
-      innerTable.style.cssText = 'width:100%;border:0px;border-spacing:0px;border-collapse:separate;margin-right:auto;margin-left:auto;';
-      var innerBody = document.createElement('tbody');
-      extraItems.forEach(function(row) { innerBody.appendChild(row); });
-      innerTable.appendChild(innerBody);
-      newsExtraContent.appendChild(innerTable);
-      contentCell.appendChild(newsExtraContent);
-      contentRow.appendChild(contentCell);
-      newsFadeRow.insertAdjacentElement('afterend', contentRow);
-
-      newsToggleBtn.addEventListener('click', function() {
-        if (newsExtraContent.style.maxHeight) {
-          newsExtraContent.style.maxHeight = null;
-          newsToggleBtn.innerHTML = '&#9662; Show more';
-          newsFadeRow.classList.add('news-fade');
-        } else {
-          newsExtraContent.style.maxHeight = newsExtraContent.scrollHeight + 'px';
-          newsToggleBtn.innerHTML = '&#9652; Show less';
-          newsFadeRow.classList.remove('news-fade');
-        }
-      });
+    if (items.length <= config.visibleCount) {
+      toggleRow.style.display = 'none';
+      return;
     }
+
+    var extraItems = items.slice(config.visibleCount);
+    var fadeRow = items[config.visibleCount - 1];
+    fadeRow.classList.add('news-fade');
+
+    var contentRow = document.createElement('tr');
+    var contentCell = document.createElement('td');
+    contentCell.colSpan = 2;
+    contentCell.style.padding = '0';
+    var extraContent = document.createElement('div');
+    extraContent.className = 'content';
+    var innerTable = document.createElement('table');
+    innerTable.style.cssText = 'width:100%;border:0px;border-spacing:0px;border-collapse:separate;margin-right:auto;margin-left:auto;';
+    var innerBody = document.createElement('tbody');
+    extraItems.forEach(function(row) { innerBody.appendChild(row); });
+    innerTable.appendChild(innerBody);
+    extraContent.appendChild(innerTable);
+    contentCell.appendChild(extraContent);
+    contentRow.appendChild(contentCell);
+    fadeRow.insertAdjacentElement('afterend', contentRow);
+
+    toggleBtn.addEventListener('click', function() {
+      if (extraContent.style.maxHeight) {
+        extraContent.style.maxHeight = null;
+        toggleBtn.innerHTML = '&#9662; Show more';
+        fadeRow.classList.add('news-fade');
+      } else {
+        extraContent.style.maxHeight = extraContent.scrollHeight + 'px';
+        toggleBtn.innerHTML = '&#9652; Show less';
+        fadeRow.classList.remove('news-fade');
+      }
+    });
   }
+
+  setupShowMore({
+    toggleRowId: 'news-toggle-row',
+    toggleBtnId: 'news-toggle-btn',
+    listId: 'news-list',
+    itemClass: 'news-item',
+    visibleCount: 6
+  });
+
+  setupShowMore({
+    toggleRowId: 'awards-toggle-row',
+    toggleBtnId: 'awards-toggle-btn',
+    listId: 'selected-awards',
+    itemClass: 'award-item',
+    visibleCount: 4
+  });
 
 document.body.addEventListener('click', function(e) {
     if (e.target.classList.contains('collapsible')) {
