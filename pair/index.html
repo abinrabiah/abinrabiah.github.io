@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Factorizing Sequences for Generative Recommendation</title>
+  <meta name="description" content="PAIR factorizes the sequence. Which items are used together shapes the semantic ID, and which item comes next shapes the ranking.">
+  <meta property="og:title" content="Factorizing Sequences for Generative Recommendation">
+  <meta property="og:description" content="PAIR factorizes the sequence. Which items are used together shapes the semantic ID, and which item comes next shapes the ranking.">
+  <meta property="og:image" content="assets/pair.png">
+  <link href="https://fonts.googleapis.com/css?family=Google+Sans|Noto+Sans" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preload" as="image" href="assets/rod_holder_board.png">
+  <link rel="preload" as="image" href="assets/tackle_bag.png">
+  <link rel="preload" as="image" href="assets/rod_holder.png">
+  <link rel="preload" as="image" href="assets/kayak_seat.png">
+  <link rel="preload" as="image" href="assets/paddle_leash.png">
+  <link rel="stylesheet" href="style.css?v=20261218p">
+  <script>
+    document.documentElement.classList.add('loading');
+    (function () {
+      var show = function () { document.documentElement.classList.remove('loading'); };
+      window.addEventListener('load', show);
+      setTimeout(show, 3000);
+    })();
+</script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-08EBF3M4K7');
+    window.addEventListener('load', function () {
+      var s = document.createElement('script');
+      s.async = true; s.src = 'https://www.googletagmanager.com/gtag/js?id=G-08EBF3M4K7';
+      document.head.appendChild(s);
+    });
+</script>
+</head>
+<body>
+<main>
+  <header>
+    <h1>Factorizing Sequences for Generative Recommendation</h1>
+    <p class="authors">
+      <a href="https://abinrabiah.com/">Ahmad Bin Rabiah</a><sup>1</sup>&ensp;
+      <a href="https://scholar.google.com/citations?user=M0ki5ZgAAAAJ&amp;hl=en">Xiangyi Chen</a><sup>2</sup>&ensp;
+      <a href="https://cseweb.ucsd.edu/~jmcauley/">Julian McAuley</a><sup>1</sup>
+    </p>
+    <p class="affil"><sup>1</sup>UC San Diego&emsp;<sup>2</sup>University of Minnesota</p>
+    <p class="links"><a class="btn" href="https://arxiv.org/abs/2612.17611">arXiv</a> <a class="btn" href="https://arxiv.org/pdf/2612.17611">Paper</a> <a class="btn" href="#bibtex">BibTeX</a></p>
+  </header>
+  <p class="brief"><b>In brief.</b> A generative recommender names every item with a short code of numbers, its
+    semantic ID (SID), and recommends by writing the next item's code one number at a time. Usually, items get similar codes
+    when their descriptions are similar, such as two camp stoves. PAIR instead gives the same first number to items
+    that people often use one after another, such as a stove and its pot, and uses which of the two comes first to order the
+    final list.</p>
+  <figure class="teaser">
+    <img src="assets/fig_example.png" width="1412" height="727" alt="Semantic IDs of four camping items under a content-based tokenizer and under PairCode">
+    <figcaption>Content-based SIDs split items that users take one after another, and PairCode keeps them together.</figcaption>
+  </figure>
+  <section id="abstract">
+    <h2>Abstract</h2>
+    <p>A user who buys a camp stove often buys a pot next, yet a typical generative recommender trained on such
+      purchases can still recommend other stoves. The recommender fails because the <a href="https://arxiv.org/abs/2305.05065" title="Recommender Systems with Generative Retrieval (Rajput et al., 2023)">semantic ID (SID)</a> it generates
+      for each item is fixed from that item's content before training, so items that could substitute for each other
+      share an SID prefix. To change which items share a prefix, interaction sequences must shape the SID of the
+      generated item, and even then a shared prefix is symmetric and cannot record which item comes next. We therefore
+      introduce PAIR, which factorizes the sequence. Which items are used together shapes the SID, and which item
+      comes next shapes the ranking. The tokenizer of PAIR, PairCode, gives items used together the same first token,
+      learned from consecutive pairs counted in either order. PAIR then re-ranks the decoded candidates with the
+      direction of those pairs. Because the first token pools evidence across the items that share it, older history
+      items can be represented by their first token alone, which further improves accuracy. On three datasets, PAIR
+      improves <a href="https://en.wikipedia.org/wiki/Discounted_cumulative_gain" title="Normalized discounted cumulative gain">NDCG@10</a> by 5.0% to 15.1% over the strongest baseline, with the largest gains on rare items.</p>
+  </section>
+  <section id="method">
+    <h2>Method</h2>
+    <div class="pair2">
+      <figure><img src="assets/fig2a_paircode.png" width="1430" height="572" alt="SID construction with PairCode"><figcaption>(a) SID construction</figcaption></figure>
+      <figure><img src="assets/fig2b_pair.png" width="1430" height="572" alt="Generation and re-ranking"><figcaption>(b) Generation and re-ranking</figcaption></figure>
+    </div>
+    <p class="cap">PAIR uses each consecutive pair twice, once in either order to build the first token (a) and once
+      with its direction to re-rank the candidates (b).</p>
+  </section>
+  <section id="case">
+    <h2>Kayak fishing</h2>
+    <p>A test user buys kayak-fishing gear and then a paddle leash. The recommender writes the ID of the next item one
+      number at a time, and after each number it keeps only its most likely partial IDs
+      (<a href="https://en.wikipedia.org/wiki/Beam_search">beam search</a>). Click through the four numbers to see
+      whether the leash's ID survives with each tokenizer. Colored cells match the leash's ID so far; the fourth number
+      only tells apart items whose first three numbers are equal and is the same for both tokenizers.</p>
+    <div id="caseroot"></div>
+  </section>
+  <section id="examples">
+    <h2>More examples</h2>
+    <p>Top five of PAIR and of the same pipeline with <a href="https://arxiv.org/abs/2305.05065" title="RQ-VAE semantic IDs, as in TIGER (Rajput et al., 2023)">RQ-VAE</a>
+      semantic IDs (same decoding and re-ranking), for four test users we selected because PAIR has the next item in its
+      top five and RQ-VAE does not. The next item is highlighted; results over all test users are in the paper.</p>
+    <div id="exroot"></div>
+  </section>
+  <section id="bibtex">
+    <h2>Citation</h2>
+    <div class="bibwrap">
+    <button type="button" class="copybtn" id="copybib">Copy</button>
+    <pre id="bib">@article{rabiah2026factorizing,
+  title={Factorizing Sequences for Generative Recommendation},
+  author={Rabiah, Ahmad Bin and Chen, Xiangyi and McAuley, Julian},
+  journal={arXiv preprint arXiv:2612.17611},
+  year={2026}
+}</pre>
+    </div>
+  </section>
+</main>
+<script src="data/examples.js?v=20261218p"></script>
+<script src="app.js?v=20261218p"></script>
+</body>
+</html>
