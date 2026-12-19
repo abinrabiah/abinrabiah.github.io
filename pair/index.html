@@ -2,12 +2,19 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Factorizing Sequences for Generative Recommendation</title>
   <meta name="description" content="PAIR factorizes the sequence. Which items are used together shapes the semantic ID, and which item comes next shapes the ranking.">
   <meta property="og:title" content="Factorizing Sequences for Generative Recommendation">
   <meta property="og:description" content="PAIR factorizes the sequence. Which items are used together shapes the semantic ID, and which item comes next shapes the ranking.">
-  <meta property="og:image" content="assets/pair.png">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://abinrabiah.com/pair/">
+  <meta property="og:image" content="https://abinrabiah.com/pair/assets/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Factorizing Sequences for Generative Recommendation">
+  <meta name="twitter:description" content="PAIR factorizes the sequence. Which items are used together shapes the semantic ID, and which item comes next shapes the ranking.">
+  <meta name="twitter:image" content="https://abinrabiah.com/pair/assets/og.png">
   <link href="https://fonts.googleapis.com/css?family=Google+Sans|Noto+Sans" rel="stylesheet">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -16,7 +23,7 @@
   <link rel="preload" as="image" href="assets/rod_holder.png">
   <link rel="preload" as="image" href="assets/kayak_seat.png">
   <link rel="preload" as="image" href="assets/paddle_leash.png">
-  <link rel="stylesheet" href="style.css?v=20261218p">
+  <link rel="stylesheet" href="style.css?v=20261219u">
   <script>
     document.documentElement.classList.add('loading');
     (function () {
@@ -49,11 +56,6 @@
     <p class="affil"><sup>1</sup>UC San Diego&emsp;<sup>2</sup>University of Minnesota</p>
     <p class="links"><a class="btn" href="https://arxiv.org/abs/2612.17611">arXiv</a> <a class="btn" href="https://arxiv.org/pdf/2612.17611">Paper</a> <a class="btn" href="#bibtex">BibTeX</a></p>
   </header>
-  <p class="brief"><b>In brief.</b> A generative recommender names every item with a short code of numbers, its
-    semantic ID (SID), and recommends by writing the next item's code one number at a time. Usually, items get similar codes
-    when their descriptions are similar, such as two camp stoves. PAIR instead gives the same first number to items
-    that people often use one after another, such as a stove and its pot, and uses which of the two comes first to order the
-    final list.</p>
   <figure class="teaser">
     <img src="assets/fig_example.png" width="1412" height="727" alt="Semantic IDs of four camping items under a content-based tokenizer and under PairCode">
     <figcaption>Content-based SIDs split items that users take one after another, and PairCode keeps them together.</figcaption>
@@ -83,34 +85,31 @@
   </section>
   <section id="case">
     <h2>Kayak fishing</h2>
-    <p>A test user buys kayak-fishing gear and then a paddle leash. The recommender writes the ID of the next item one
-      number at a time, and after each number it keeps only its most likely partial IDs
-      (<a href="https://en.wikipedia.org/wiki/Beam_search">beam search</a>). Click through the four numbers to see
-      whether the leash's ID survives with each tokenizer. Colored cells match the leash's ID so far; the fourth number
-      only tells apart items whose first three numbers are equal and is the same for both tokenizers.</p>
+    <p>A test user buys kayak-fishing gear and then a paddle leash. Colored cells mark the leash's prefix after each
+      token, and an X marks where <a href="https://en.wikipedia.org/wiki/Beam_search">beam search</a> prunes it.</p>
     <div id="caseroot"></div>
   </section>
   <section id="examples">
     <h2>More examples</h2>
-    <p>Top five of PAIR and of the same pipeline with <a href="https://arxiv.org/abs/2305.05065" title="RQ-VAE semantic IDs, as in TIGER (Rajput et al., 2023)">RQ-VAE</a>
-      semantic IDs (same decoding and re-ranking), for four test users we selected because PAIR has the next item in its
-      top five and RQ-VAE does not. The next item is highlighted; results over all test users are in the paper.</p>
+    <p>We selected four test users for whom PAIR ranks the target in its top five and the same pipeline with
+      <a href="https://arxiv.org/abs/2305.05065" title="RQ-VAE semantic IDs, as in TIGER (Rajput et al., 2023)">RQ-VAE</a> SIDs does not.
+      Results over all test users are in the paper.</p>
     <div id="exroot"></div>
   </section>
   <section id="bibtex">
     <h2>Citation</h2>
     <div class="bibwrap">
     <button type="button" class="copybtn" id="copybib">Copy</button>
-    <pre id="bib">@article{rabiah2026factorizing,
-  title={Factorizing Sequences for Generative Recommendation},
-  author={Rabiah, Ahmad Bin and Chen, Xiangyi and McAuley, Julian},
-  journal={arXiv preprint arXiv:2612.17611},
-  year={2026}
+    <pre id="bib">@article{rabiah26factorizing,
+  title = "Factorizing sequences for generative recommendation",
+  author = "Ahmad {Bin Rabiah} and Xiangyi Chen and Julian McAuley",
+  year = "2026",
+  journal = "arXiv preprint arXiv:2612.17611"
 }</pre>
     </div>
   </section>
 </main>
-<script src="data/examples.js?v=20261218p"></script>
-<script src="app.js?v=20261218p"></script>
+<script src="data/examples.js?v=20261219u"></script>
+<script src="app.js?v=20261219u"></script>
 </body>
 </html>
